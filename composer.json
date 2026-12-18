@@ -3,7 +3,7 @@
     "description": "Emails you when a Magento 2 admin signs in from a new IP address or browser, or when admin sign-in fails repeatedly, and keeps an admin login history.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "security", "admin", "login", "alert"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {

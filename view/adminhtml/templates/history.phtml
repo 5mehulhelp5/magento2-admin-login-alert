@@ -50,7 +50,7 @@ $rows = $viewModel->getRows();
             <?php foreach ($rows as $row): ?>
                 <tr>
                     <td><?= $escaper->escapeHtml($viewModel->formatDate($row->getData('created_at'))) ?></td>
-                    <td><?= $escaper->escapeHtml((string)$row->getData('username')) ?></td>
+                    <td style="word-break: break-all;"><?= $escaper->escapeHtml((string)$row->getData('username')) ?></td>
                     <td><?= $escaper->escapeHtml((string)$row->getData('user_id')) ?></td>
                     <td>
                         <?php if ((int)$row->getData('result') === 1): ?>
@@ -60,7 +60,7 @@ $rows = $viewModel->getRows();
                         <?php endif; ?>
                     </td>
                     <td><?= $escaper->escapeHtml((string)$row->getData('ip')) ?></td>
-                    <td><?= $escaper->escapeHtml((string)$row->getData('user_agent')) ?></td>
+                    <td style="word-break: break-all;"><?= $escaper->escapeHtml((string)$row->getData('user_agent')) ?></td>
                 </tr>
             <?php endforeach; ?>
         <?php endif; ?>

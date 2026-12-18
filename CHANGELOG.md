@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 (2026-12-18)
+- Admin Login History: long usernames and browser strings now wrap inside their column. A bot that sends a very long username no longer stretches the table off screen.
+
 ## 1.0.0 (2026-12-05)
 - First release.
 - Record every admin login, successful and failed, in the `mconnect_admin_login_log` table (username, user ID, IP address, browser string and its SHA-256 hash, result, time).
