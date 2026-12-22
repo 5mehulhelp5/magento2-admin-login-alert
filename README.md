@@ -30,7 +30,7 @@ All errors are caught and written to `var/log/admin_login_alert.log`. A broken m
 - It does not record logins through the REST admin token endpoint (`/V1/integration/admin/token`), because Magento does not fire the same events there.
 - A wrong CAPTCHA on the admin sign-in page counts as a failed login, because Magento reports it through the same event.
 - The browser check compares the full browser string. A browser update changes that string, so you can get a "new login" email after a browser update on a known computer.
-- If the admin sits behind a proxy or CDN that Magento is not set up to trust, every login shows the proxy IP address. Configure the real client IP header for your setup first.
+- If the admin sits behind a proxy or CDN that Magento is not set up to trust, every login shows the proxy IP address. Configure the real client IP header for your setup first. When you set the client IP header, also pass the exact IP addresses of your proxies as `trustedProxies` to `Magento\Framework\HTTP\PhpEnvironment\RemoteAddress` (ranges are not supported). With only `alternativeHeaders` set, Magento uses the first address in `X-Forwarded-For`, which any visitor can fake, so the login alert can show a false address. Block direct access to the web server too, or a visitor can skip the proxy and send the header themselves.
 - The "once per hour" limit for failed login emails uses the Magento cache. Flushing the cache resets it.
 - Nothing is sent to any outside server. Emails go only to the addresses you set.
 
